@@ -1,0 +1,6 @@
+{
+  "name": "Evo Fix — Assistência Técnica",
+  "description": "Catálogo de serviços de formatação, backup em nuvem e otimização gamer da Evo Fix com pedido direto via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
