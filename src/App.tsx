@@ -8,15 +8,12 @@ import { ArrowRight, RotateCcw, ShoppingBag, SlidersHorizontal, X } from 'lucide
 import {
   CATEGORIES,
   CartItem,
-  PRICE_RANGES,
-  PriceRangeKey,
   SERVICES,
   ServiceCategory,
   ServiceItem,
   SortOrder,
   buildCartKey,
   formatBRL,
-  getServicePriceBounds,
 } from './data/services';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -43,8 +40,6 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<
     'Todas' | ServiceCategory
   >('Todas');
-  const [selectedPriceRange, setSelectedPriceRange] =
-    useState<PriceRangeKey>('all');
   const [sortOrder, setSortOrder] = useState<SortOrder>('default');
 
   const [cartItems, setCartItems] = useState<CartItem[]>(loadInitialCart);
@@ -75,22 +70,10 @@ export default function App() {
   }, [addedToast]);
 
   const filteredServices = useMemo(() => {
-    const matches = SERVICES.filter((service) => {
-      const categoryMatch =
-        selectedCategory === 'Todas' || service.category === selectedCategory;
-
-      const { minPrice, maxPrice } = getServicePriceBounds(service);
-      let priceMatch = true;
-      if (selectedPriceRange === 'up-to-130') {
-        priceMatch = minPrice <= 130;
-      } else if (selectedPriceRange === '131-to-170') {
-        priceMatch = maxPrice >= 131 && minPrice <= 170;
-      } else if (selectedPriceRange === 'above-170') {
-        priceMatch = maxPrice > 170;
-      }
-
-      return categoryMatch && priceMatch;
-    });
+    const matches = SERVICES.filter(
+      (service) =>
+        selectedCategory === 'Todas' || service.category === selectedCategory
+    );
 
     if (sortOrder === 'price-asc') {
       return [...matches].sort((a, b) => a.basePrice - b.basePrice);
@@ -99,16 +82,13 @@ export default function App() {
       return [...matches].sort((a, b) => b.basePrice - a.basePrice);
     }
     return matches;
-  }, [selectedCategory, selectedPriceRange, sortOrder]);
+  }, [selectedCategory, sortOrder]);
 
   const hasActiveFilters =
-    selectedCategory !== 'Todas' ||
-    selectedPriceRange !== 'all' ||
-    sortOrder !== 'default';
+    selectedCategory !== 'Todas' || sortOrder !== 'default';
 
   const resetFilters = () => {
     setSelectedCategory('Todas');
-    setSelectedPriceRange('all');
     setSortOrder('default');
   };
 
@@ -227,57 +207,29 @@ export default function App() {
             className="mt-8 rounded-xl border border-[#261E3B] bg-[#130F1D] p-4 sm:p-5"
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-end">
-                <div>
-                  <span className="block text-xs font-medium text-[#A89FB8] mb-2">
-                    Categoria
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {CATEGORIES.map((category) => {
-                      const active = selectedCategory === category;
-                      return (
-                        <button
-                          key={category}
-                          type="button"
-                          onClick={() => setSelectedCategory(category)}
-                          aria-pressed={active}
-                          className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF9E5E] ${
-                            active
-                              ? 'bg-[#E11D5A] text-white'
-                              : 'bg-[#1B162B] text-[#C6BED6] hover:bg-[#261E3B] hover:text-white'
-                          }`}
-                        >
-                          {category}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="block text-xs font-medium text-[#A89FB8] mb-2">
-                    Faixa de valor
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PRICE_RANGES.map((range) => {
-                      const active = selectedPriceRange === range.key;
-                      return (
-                        <button
-                          key={range.key}
-                          type="button"
-                          onClick={() => setSelectedPriceRange(range.key)}
-                          aria-pressed={active}
-                          className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF9E5E] ${
-                            active
-                              ? 'bg-[#2E234A] text-[#F6F2EE] ring-1 ring-[#FF9E5E]'
-                              : 'bg-[#1B162B] text-[#C6BED6] hover:bg-[#261E3B] hover:text-white'
-                          }`}
-                        >
-                          {range.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+              <div>
+                <span className="block text-xs font-medium text-[#A89FB8] mb-2">
+                  Categoria
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {CATEGORIES.map((category) => {
+                    const active = selectedCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => setSelectedCategory(category)}
+                        aria-pressed={active}
+                        className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF9E5E] ${
+                          active
+                            ? 'bg-[#E11D5A] text-white'
+                            : 'bg-[#1B162B] text-[#C6BED6] hover:bg-[#261E3B] hover:text-white'
+                        }`}
+                      >
+                        {category}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

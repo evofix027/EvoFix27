@@ -3,8 +3,6 @@ export type ServiceCategory =
   | 'Otimização Gamer'
   | 'Limpeza e Montagem';
 
-export type PriceRangeKey = 'all' | 'up-to-130' | '131-to-170' | 'above-170';
-
 export type SortOrder = 'default' | 'price-asc' | 'price-desc';
 
 export type PaymentMethod = 'Pix' | 'Cartão de Crédito' | 'Cartão de Débito';
@@ -47,6 +45,11 @@ export interface CartItem {
 
 export const WHATSAPP_NUMBER = '5527988951452';
 export const WHATSAPP_DISPLAY = '+55 27 98895-1452';
+export const WHATSAPP_DIRECT_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Olá, Evo Fix! Gostaria de tirar uma dúvida sobre os serviços.'
+)}`;
+export const INSTAGRAM_HANDLE = '@evofix027';
+export const INSTAGRAM_URL = 'https://www.instagram.com/evofix027/';
 
 export const PAYMENT_METHODS: {
   id: PaymentMethod;
@@ -75,13 +78,6 @@ export const CATEGORIES: ('Todas' | ServiceCategory)[] = [
   'Computadores e Notebook',
   'Otimização Gamer',
   'Limpeza e Montagem',
-];
-
-export const PRICE_RANGES: { key: PriceRangeKey; label: string }[] = [
-  { key: 'all', label: 'Todos os valores' },
-  { key: 'up-to-130', label: 'Até R$ 130' },
-  { key: '131-to-170', label: 'R$ 131 a R$ 170' },
-  { key: 'above-170', label: 'Acima de R$ 170' },
 ];
 
 export const SERVICES: ServiceItem[] = [
